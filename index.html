@@ -1,0 +1,907 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#07070c" />
+    <title>A Note Left Behind · Jan 2, 2027</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body {
+        width: 100%;
+        max-width: 100vw;
+        overflow-x: hidden;
+        background: #07070c;
+        color: #f6f1e7;
+        font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+        -webkit-tap-highlight-color: transparent;
+      }
+      .font-serif-display { font-family: 'Playfair Display', Georgia, serif; }
+      .font-mono-num { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+      .safe-top { padding-top: max(env(safe-area-inset-top), 0.75rem); }
+      .safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), 1rem); }
+      .bg-editorial-grid {
+        background-image: radial-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
+        background-size: 28px 28px;
+      }
+      @keyframes flicker {
+        0%, 100% { transform: scale(1) rotate(-3deg); }
+        50% { transform: scale(1.14) rotate(3deg); }
+      }
+      .candle-flame { animation: flicker 0.9s infinite ease-in-out; }
+      @keyframes shakeX {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-8px); }
+        50% { transform: translateX(8px); }
+        75% { transform: translateX(-5px); }
+      }
+      .shake-anim { animation: shakeX 0.38s ease; }
+      @keyframes floatUp {
+        0% { transform: translateY(200px) scale(0.85); opacity: 0; }
+        15% { opacity: 1; }
+        85% { opacity: 1; }
+        100% { transform: translateY(-45px) scale(1); opacity: 0; }
+      }
+      .lantern-float { animation: floatUp 6.5s ease-out forwards; }
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+  </head>
+  <body class="bg-editorial-grid selection:bg-amber-400/30 selection:text-amber-100">
+    <!-- GATE VIEW -->
+    <div id="gate-view" class="relative min-h-[100dvh] w-full flex items-center justify-center px-4 sm:px-8 lg:px-14 py-8 safe-top safe-bottom overflow-hidden">
+      <div aria-hidden="true" class="pointer-events-none absolute -top-32 -left-24 w-[420px] h-[420px] rounded-full bg-[#e5b869]/[0.08] blur-[120px]"></div>
+      <div aria-hidden="true" class="pointer-events-none absolute -bottom-32 -right-24 w-[440px] h-[440px] rounded-full bg-rose-500/[0.07] blur-[130px]"></div>
+
+      <div class="relative z-10 w-full max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div class="lg:col-span-6 flex flex-col items-center lg:items-start text-center lg:text-left">
+          <button id="seal-btn" type="button" class="group relative mb-6 w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-[#e5b869]/20 via-[#e5b869]/10 to-rose-500/10 border border-[#e5b869]/35 flex items-center justify-center shadow-[0_20px_60px_rgba(229,184,105,0.12)] cursor-pointer transition-transform active:scale-95 hover:scale-105" aria-label="Inspect keepsake seal">
+            <div class="absolute inset-2 rounded-full border border-dashed border-[#e5b869]/30 group-hover:rotate-45 transition-transform duration-700"></div>
+            <div id="seal-icon" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-[#f3d69b] to-[#c8923a] text-[#07070c] flex items-center justify-center shadow-inner font-bold text-2xl">
+              🔒
+            </div>
+          </button>
+
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-[#e5b869] mb-2">
+            Private Keepsake · 02 · 01 · 2027
+          </p>
+          <h1 class="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#f6f1e7] leading-[1.08] mb-4">
+            A Note Left <span class="italic font-medium text-[#e5b869]">Behind.</span>
+          </h1>
+          <p class="text-sm sm:text-base text-zinc-400 max-w-md leading-relaxed mb-5">
+            Sealed by <span class="text-zinc-200 font-medium">Syed Muhammad Ertaza</span> for
+            <span class="text-zinc-200 font-medium">Syed Hussain Ali</span>. Tap the seal or enter the 6-digit code to check its release.
+          </p>
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/[0.04] border border-white/10 text-xs text-zinc-300 max-w-full">
+            <span class="text-[#e5b869]">✦</span>
+            <span id="whisper-text" class="truncate sm:whitespace-normal">Left for Syed Hussain Ali — from 236 km away in Sheikhupura.</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 w-full">
+          <form id="passcode-form" class="w-full rounded-3xl bg-[#111119]/95 backdrop-blur-xl border border-white/10 p-6 sm:p-8 lg:p-10 shadow-2xl">
+            <div class="mb-6">
+              <p class="text-xs font-semibold uppercase tracking-[0.18em] text-zinc-400 mb-1">Step Inside</p>
+              <h2 class="font-serif-display text-2xl sm:text-3xl font-semibold text-white">Enter your 6-digit key</h2>
+            </div>
+
+            <div class="flex items-center justify-center gap-2.5 sm:gap-4 mb-5">
+              <input id="pin-a" type="password" inputmode="numeric" autocomplete="off" maxlength="2" placeholder="••" aria-label="First two digits" class="w-20 sm:w-24 h-16 rounded-2xl bg-[#07070c] border border-white/15 focus:border-[#e5b869] focus:outline-none text-center font-mono-num text-2xl tracking-[0.25em] text-[#f3d69b] placeholder:text-zinc-700 transition-colors" />
+              <span aria-hidden="true" class="font-mono-num text-2xl font-bold text-[#e5b869] select-none">–</span>
+              <input id="pin-b" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••" aria-label="Last four digits" class="w-32 sm:w-40 h-16 rounded-2xl bg-[#07070c] border border-white/15 focus:border-[#e5b869] focus:outline-none text-center font-mono-num text-2xl tracking-[0.25em] text-[#f3d69b] placeholder:text-zinc-700 transition-colors" />
+            </div>
+
+            <p id="pin-error" class="hidden text-center text-xs font-medium text-rose-400 mb-4">That code doesn't match. Try again.</p>
+
+            <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#f3d69b] to-[#e5b869] text-[#07070c] font-bold text-sm sm:text-base flex items-center justify-center gap-2 shadow-[0_12px_32px_rgba(229,184,105,0.22)] hover:brightness-105 active:scale-[0.99] transition-all cursor-pointer">
+              <span>Unlock Keepsake →</span>
+            </button>
+          </form>
+
+          <div id="sanctuary-card" class="hidden w-full rounded-3xl bg-[#111119]/95 backdrop-blur-xl border border-[#e5b869]/30 p-6 sm:p-8 lg:p-10 shadow-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-400/10 border border-emerald-400/25 text-emerald-300 text-xs font-semibold mb-4">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span>Key Accepted · Waiting for Release</span>
+            </div>
+            <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-white mb-2">Opens on January 2, 2027</h2>
+            <p class="text-xs sm:text-sm text-zinc-400 mb-6">This keepsake is time-locked and opens automatically the moment January 2 arrives.</p>
+
+            <div class="grid grid-cols-4 gap-2 sm:gap-3 mb-6">
+              <div class="rounded-2xl bg-[#07070c] border border-white/10 py-3.5 px-2 text-center"><p id="cd-d" class="font-mono-num text-xl sm:text-3xl font-bold text-[#e5b869]">00</p><p class="text-[10px] uppercase tracking-wider text-zinc-500 mt-1">Days</p></div>
+              <div class="rounded-2xl bg-[#07070c] border border-white/10 py-3.5 px-2 text-center"><p id="cd-h" class="font-mono-num text-xl sm:text-3xl font-bold text-[#e5b869]">00</p><p class="text-[10px] uppercase tracking-wider text-zinc-500 mt-1">Hrs</p></div>
+              <div class="rounded-2xl bg-[#07070c] border border-white/10 py-3.5 px-2 text-center"><p id="cd-m" class="font-mono-num text-xl sm:text-3xl font-bold text-[#e5b869]">00</p><p class="text-[10px] uppercase tracking-wider text-zinc-500 mt-1">Min</p></div>
+              <div class="rounded-2xl bg-[#07070c] border border-white/10 py-3.5 px-2 text-center"><p id="cd-s" class="font-mono-num text-xl sm:text-3xl font-bold text-[#e5b869]">00</p><p class="text-[10px] uppercase tracking-wider text-zinc-500 mt-1">Sec</p></div>
+            </div>
+
+            <button id="owner-preview-btn" type="button" class="w-full py-3.5 px-5 rounded-2xl bg-white/[0.06] hover:bg-white/[0.11] border border-white/15 text-xs sm:text-sm font-semibold text-[#f3d69b] flex items-center justify-center gap-2 transition-colors cursor-pointer">
+              <span>👁 Owner Preview (Before Jan 2)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN GATED 5-STAGE EXPERIENCE -->
+    <div id="main-app" class="hidden relative min-h-[100dvh] w-full flex-col">
+      <header class="sticky top-0 z-40 w-full safe-top px-4 sm:px-6 lg:px-10 py-3 bg-[#07070c]/85 backdrop-blur-md border-b border-white/[0.06]">
+        <div class="w-full max-w-7xl mx-auto flex items-center justify-between gap-3">
+          <span class="font-serif-display text-sm sm:text-base font-bold text-[#e5b869] shrink-0">24 · Hussain</span>
+          <nav id="stage-nav" class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar"></nav>
+          <button id="mute-btn" type="button" class="px-3 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/10 text-xs text-zinc-300 shrink-0 cursor-pointer">🔊</button>
+        </div>
+      </header>
+
+      <main class="w-full flex-1">
+        <!-- STAGE 1: CAKE BLOW + REAL SLICE -->
+        <section id="stage-1" class="w-full min-h-[calc(100dvh-5rem)] flex items-center py-8 sm:py-12">
+          <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <div class="lg:col-span-6 text-center lg:text-left">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#e5b869]/10 border border-[#e5b869]/30 text-[#e5b869] text-xs font-semibold mb-5">
+                <span>✦ Stage 1 of 5 · January 2, 2027</span>
+              </div>
+              <h1 class="font-serif-display text-4xl sm:text-6xl lg:text-[4.25rem] font-bold tracking-tight text-[#f6f1e7] leading-[1.04] mb-5">
+                Happy 24th, <span class="italic font-medium text-[#e5b869]">Syed Hussain Ali.</span>
+              </h1>
+              <p class="text-sm sm:text-base lg:text-lg text-zinc-300 max-w-xl mx-auto lg:mx-0 leading-relaxed mb-7">
+                From <strong class="text-white">Syed Muhammad Ertaza</strong> in Sheikhupura to you and
+                <strong class="text-rose-300">Syeda Fatima Zahra (apiee)</strong> in Islamabad. Complete every stage in order—no skipping allowed.
+              </p>
+              <div class="w-full max-w-xl mx-auto lg:mx-0 rounded-2xl bg-[#111119] border border-white/10 p-4 sm:p-5">
+                <div class="flex items-center justify-between text-[11px] sm:text-xs font-semibold text-zinc-300 mb-3 gap-2">
+                  <span class="text-[#e5b869] truncate">📍 Sheikhupura</span>
+                  <span class="text-zinc-500 font-mono-num shrink-0">236 km</span>
+                  <span class="text-emerald-300 truncate">📍 Islamabad</span>
+                  <span class="text-zinc-500 font-mono-num shrink-0">86 km</span>
+                  <span class="text-rose-300 truncate">📍 Muzaffarabad</span>
+                </div>
+                <svg viewBox="0 0 600 34" class="w-full h-6 overflow-visible" aria-hidden="true">
+                  <path d="M 16 17 Q 160 2 300 17 T 584 17" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2" stroke-dasharray="6 6" />
+                  <path d="M 16 17 Q 160 2 300 17 T 584 17" fill="none" stroke="url(#rg)" stroke-width="2.5" />
+                  <defs><linearGradient id="rg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#e5b869" /><stop offset="50%" stop-color="#34d399" /><stop offset="100%" stop-color="#f472b6" /></linearGradient></defs>
+                  <circle cx="16" cy="17" r="5" fill="#e5b869" /><circle cx="300" cy="17" r="5" fill="#34d399" /><circle cx="584" cy="17" r="5" fill="#f472b6" />
+                </svg>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 w-full">
+              <div class="w-full rounded-3xl bg-[#111119] border border-white/10 p-6 sm:p-8 shadow-2xl text-center">
+                <p id="cake-status" class="text-xs font-semibold uppercase tracking-[0.2em] text-[#e5b869] mb-1.5">Step 1: Blow Out All 4 Candles</p>
+                <p id="cake-sub" class="text-xs text-zinc-400 mb-5">4 of 4 candles still lit</p>
+
+                <div id="cake-stage" class="relative mx-auto w-64 sm:w-72 pt-8 pb-5 select-none rounded-2xl transition-colors">
+                  <div id="candles-row" class="flex items-end justify-center gap-5 sm:gap-6 mb-1"></div>
+                  <div class="relative flex items-center justify-center">
+                    <div id="cake-left" class="w-28 sm:w-32 transition-transform duration-500">
+                      <div class="ml-auto w-20 sm:w-24 h-11 rounded-tl-2xl bg-gradient-to-b from-[#fce7f3] to-[#f472b6] border-b-4 border-rose-300/60 flex items-center justify-end pr-2"><span class="font-mono-num text-[11px] font-extrabold text-rose-950">24</span></div>
+                      <div class="w-full h-14 rounded-bl-2xl rounded-tl-lg bg-gradient-to-b from-[#f3d69b] via-[#e5b869] to-[#c8923a] border-t border-white/40 flex items-center justify-end pr-2"><span class="text-[10px] font-bold uppercase tracking-widest text-amber-950">SYED</span></div>
+                    </div>
+                    <div id="cake-sponge" class="hidden h-24 w-6 flex-col justify-center gap-1 px-0.5">
+                      <div class="h-3 rounded bg-[#4a2511]"></div><div class="h-2 rounded bg-rose-400"></div><div class="h-3 rounded bg-[#4a2511]"></div><div class="h-2 rounded bg-amber-200"></div>
+                    </div>
+                    <div id="cake-right" class="w-28 sm:w-32 transition-transform duration-500">
+                      <div class="mr-auto w-20 sm:w-24 h-11 rounded-tr-2xl bg-gradient-to-b from-[#fce7f3] to-[#f472b6] border-b-4 border-rose-300/60 flex items-center justify-start pl-2"><span class="font-mono-num text-[11px] font-extrabold text-rose-950">BHAI</span></div>
+                      <div class="w-full h-14 rounded-br-2xl rounded-tr-lg bg-gradient-to-b from-[#f3d69b] via-[#e5b869] to-[#c8923a] border-t border-white/40 flex items-center justify-start pl-2"><span class="text-[10px] font-bold uppercase tracking-widest text-amber-950">HUSSAIN</span></div>
+                    </div>
+                  </div>
+                  <div id="slice-bar-wrap" class="hidden mt-4 px-4">
+                    <div class="h-1.5 w-full rounded-full bg-white/10 overflow-hidden"><div id="slice-bar" class="h-full bg-gradient-to-r from-[#e5b869] to-rose-400 w-0"></div></div>
+                    <p id="slice-pct-txt" class="mt-2 text-[11px] font-semibold text-[#e5b869]">🔪 Swipe across cake (0%)</p>
+                  </div>
+                </div>
+
+                <div class="mt-5">
+                  <button id="blow-all-btn" type="button" class="w-full py-3.5 px-5 rounded-2xl bg-gradient-to-r from-[#f3d69b] to-[#e5b869] text-[#07070c] font-bold text-sm cursor-pointer">Blow Out Candles</button>
+                  <button id="cut-cake-btn" type="button" class="hidden w-full py-3.5 px-5 rounded-2xl bg-white/[0.06] hover:bg-white/10 border border-white/15 text-[#e5b869] font-semibold text-xs sm:text-sm cursor-pointer">🔪 Swipe Cake Above (or Tap to Cut)</button>
+                  <button id="to-stage-2" type="button" class="hidden w-full py-4 px-5 rounded-2xl bg-emerald-400 text-[#052e16] font-bold text-sm cursor-pointer">Proceed to Stage 2: Official Pact →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STAGE 2: PACT -->
+        <section id="stage-2" class="hidden w-full min-h-[calc(100dvh-5rem)] flex items-center py-8 sm:py-12">
+          <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="mb-8">
+              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#e5b869] mb-2">Stage 2 of 5 · Paperwork</p>
+              <h2 class="font-serif-display text-3xl sm:text-5xl font-bold text-[#f6f1e7]">The Official Family Pact</h2>
+            </div>
+
+            <div id="pact-unsigned" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div class="lg:col-span-6 rounded-3xl bg-[#fbf6ec] text-zinc-900 p-6 sm:p-8 shadow-2xl border border-amber-200/60">
+                <div class="flex items-center justify-between border-b border-zinc-300/80 pb-4 mb-5">
+                  <div>
+                    <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-amber-800">Exhibit A · Jan 2, 2027</p>
+                    <h3 class="font-serif-display text-2xl font-bold text-zinc-900 mt-0.5">Terms of Brotherhood</h3>
+                  </div>
+                  <span class="px-3 py-1 rounded-full bg-amber-900/10 text-amber-900 font-mono-num text-[11px] font-bold">6 CLAUSES</span>
+                </div>
+                <div id="clauses-list" class="space-y-3.5 max-h-[400px] overflow-y-auto pr-1"></div>
+              </div>
+
+              <form id="pact-form" class="lg:col-span-6 rounded-3xl bg-[#111119] border border-white/10 p-6 sm:p-8 shadow-2xl space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="inline-flex p-1 rounded-xl bg-[#07070c] border border-white/10">
+                    <button id="mode-draw" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#e5b869] text-[#07070c] cursor-pointer">Draw</button>
+                    <button id="mode-type" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white cursor-pointer">Type</button>
+                  </div>
+                  <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-xs font-semibold text-zinc-200 cursor-pointer transition">
+                    <span id="selfie-label">📷 Add Selfie (Optional)</span>
+                    <input id="selfie-input" type="file" accept="image/*" class="hidden" />
+                  </label>
+                </div>
+
+                <div id="draw-wrap" class="relative">
+                  <canvas id="sig-canvas" style="touch-action:none;" class="w-full h-44 rounded-2xl bg-[#fbf6ec] border-2 border-dashed border-[#e5b869]/50 cursor-crosshair"></canvas>
+                  <span id="sig-hint" class="pointer-events-none absolute inset-0 flex items-center justify-center text-xs font-medium text-zinc-400">Sign here with your finger or mouse</span>
+                  <button id="clear-sig" type="button" class="hidden absolute top-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-zinc-900/80 text-white text-[11px] font-semibold cursor-pointer">Clear</button>
+                </div>
+
+                <input id="type-input" type="text" placeholder="Type Syed Hussain Ali..." class="hidden w-full h-20 px-5 rounded-2xl bg-[#fbf6ec] text-zinc-900 font-serif-display italic text-2xl placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-[#e5b869]" />
+
+                <label class="flex items-start gap-3 text-xs sm:text-sm text-zinc-300 cursor-pointer select-none">
+                  <input id="agree-chk" type="checkbox" class="mt-0.5 w-4 h-4 accent-[#e5b869] rounded cursor-pointer" />
+                  <span>I, <strong>Syed Hussain Ali</strong>, accept all 6 clauses (including the 236 km snack-tax and zero-chai rule).</span>
+                </label>
+
+                <button id="stamp-btn" type="submit" disabled class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-[#f3d69b] to-[#e5b869] text-[#07070c] font-bold text-sm sm:text-base disabled:opacity-35 disabled:cursor-not-allowed hover:brightness-105 transition-all cursor-pointer">
+                  ✦ Stamp & Save Official Copy
+                </button>
+              </form>
+            </div>
+
+            <div id="pact-signed" class="hidden rounded-3xl bg-[#111119] border border-emerald-400/30 p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div class="lg:col-span-7"><img id="pact-png" alt="Signed Pact Certificate" class="w-full h-auto rounded-2xl border border-white/10 shadow-2xl" /></div>
+              <div class="lg:col-span-5 space-y-4">
+                <span class="inline-flex px-3 py-1 rounded-full bg-emerald-400/15 text-emerald-300 text-xs font-semibold">✓ Signed & Sealed</span>
+                <h3 className="font-serif-display text-2xl sm:text-3xl font-bold text-white">Official Copy Saved</h3>
+                <p class="text-sm text-zinc-400 leading-relaxed">Your agreement is stamped. Download a copy, then enter the 10-question proctored exam.</p>
+                <div class="flex flex-wrap gap-3 pt-2">
+                  <button id="to-stage-3" type="button" class="w-full py-4 px-5 rounded-2xl bg-emerald-400 text-[#052e16] font-bold text-sm cursor-pointer">Proceed to Stage 3: Graded Exam →</button>
+                  <a id="download-pact" download="syed-hussain-ali-chapter-24-pact.png" class="px-5 py-3 rounded-xl bg-[#e5b869] text-[#07070c] font-bold text-xs sm:text-sm cursor-pointer">Download PNG</a>
+                  <button id="resign-btn" type="button" class="px-4 py-3 rounded-xl bg-white/[0.06] border border-white/10 text-zinc-300 text-xs sm:text-sm font-semibold cursor-pointer">Re-sign</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STAGE 3: 10-QUESTION PROCTORED GRADED EXAM -->
+        <section id="stage-3" class="hidden w-full min-h-[calc(100dvh-5rem)] flex items-center py-8 sm:py-12">
+          <div class="w-full max-w-5xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#e5b869] mb-1">Stage 3 of 5 · Proctored Graded Exam</p>
+                <h2 class="font-serif-display text-2xl sm:text-4xl font-bold text-[#f6f1e7]">10-Question Reality Audit</h2>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/[0.04] border border-white/10 text-xs font-mono-num text-zinc-300">
+                  <span>🔒</span><span id="exam-progress">1/10</span>
+                </div>
+                <div id="violation-badge" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border bg-emerald-500/10 border-emerald-400/30 text-emerald-300 text-xs font-mono-num">
+                  <span>🛡️ Focus Alerts: 0</span>
+                </div>
+              </div>
+            </div>
+
+            <div id="violation-banner" class="hidden mb-5 rounded-2xl bg-rose-500/15 border border-rose-400/40 px-4 py-3 text-xs text-rose-200 font-semibold">
+              ⚠️ Tab switch / window blur detected! Logged to Ertaza & apiee’s report.
+            </div>
+
+            <div id="exam-card" class="rounded-3xl bg-[#111119] border border-white/10 p-6 sm:p-8 lg:p-10 shadow-2xl">
+              <div class="flex items-center justify-between gap-3 mb-3">
+                <span id="q-cat" class="px-3 py-1 rounded-full bg-[#e5b869]/10 border border-[#e5b869]/25 text-[11px] font-bold uppercase tracking-wider text-[#e5b869]"></span>
+                <span id="q-timer" class="font-mono-num text-sm font-bold text-zinc-200">⏱ 20s</span>
+              </div>
+              <div class="h-1.5 w-full rounded-full bg-white/10 overflow-hidden mb-7"><div id="q-timer-bar" class="h-full bg-gradient-to-r from-[#e5b869] to-emerald-400 w-full transition-all duration-1000 linear"></div></div>
+              <h3 id="q-text" class="font-serif-display text-xl sm:text-3xl font-semibold text-white leading-snug mb-6"></h3>
+              <div id="q-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6"></div>
+              <div id="q-feedback-row" class="hidden flex-col sm:flex-row sm:items-center justify-between gap-4 pt-5 border-t border-white/10">
+                <p id="q-feedback" class="text-xs sm:text-sm font-medium"></p>
+                <button id="q-next-btn" type="button" class="px-6 py-3 rounded-xl bg-[#e5b869] text-[#07070c] font-bold text-xs sm:text-sm shrink-0 cursor-pointer">Next Question →</button>
+              </div>
+            </div>
+
+            <div id="exam-done" class="hidden rounded-3xl bg-[#111119] border border-[#e5b869]/30 p-6 sm:p-10 shadow-2xl">
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-[#e5b869] mb-2">Exam Transcript Locked</p>
+              <h3 id="exam-score-title" class="font-serif-display text-3xl sm:text-4xl font-bold text-white mb-2"></h3>
+              <p id="exam-score-desc" class="text-sm text-zinc-400 mb-6"></p>
+              <button id="to-stage-4" type="button" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-emerald-400 text-[#052e16] font-bold text-sm cursor-pointer">Unlock Stage 4: 24 Notes →</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- STAGE 4: 24 NOTES -->
+        <section id="stage-4" class="hidden w-full py-10 sm:py-14">
+          <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+              <div>
+                <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#e5b869] mb-2">Stage 4 of 5 · 24 Notes</p>
+                <h2 class="font-serif-display text-3xl sm:text-5xl font-bold text-[#f6f1e7]">24 Reasons You’re Solid</h2>
+              </div>
+              <div class="flex flex-wrap items-center gap-3">
+                <div class="inline-flex p-1 rounded-xl bg-[#111119] border border-white/10">
+                  <button id="view-grid-btn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#e5b869] text-[#07070c] cursor-pointer">All 24</button>
+                  <button id="view-deck-btn" type="button" class="px-3.5 py-2 rounded-lg text-xs font-semibold text-zinc-400 hover:text-white cursor-pointer">Deck</button>
+                </div>
+                <button id="to-stage-5" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-400 text-[#052e16] font-bold text-xs sm:text-sm cursor-pointer">Stage 5: Wheel & Finale →</button>
+              </div>
+            </div>
+            <div id="reasons-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5"></div>
+            <div id="reasons-deck" class="hidden w-full max-w-2xl mx-auto">
+              <div class="rounded-3xl bg-[#111119] border border-white/10 p-6 sm:p-10 shadow-2xl min-h-[260px] flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between gap-2 mb-5">
+                    <span id="deck-num" class="font-mono-num text-sm font-bold text-[#e5b869]">01 / 24</span>
+                    <span id="deck-tag" class="px-3 py-1 rounded-full bg-white/[0.06] text-xs font-semibold text-zinc-200"></span>
+                  </div>
+                  <h3 id="deck-title" class="font-serif-display text-2xl sm:text-4xl font-bold text-white mb-3"></h3>
+                  <p id="deck-msg" class="text-sm sm:text-base text-zinc-300 leading-relaxed"></p>
+                </div>
+                <div class="mt-8 pt-5 border-t border-white/10 flex items-center justify-between gap-3">
+                  <span id="deck-stat" class="font-mono-num text-xs font-semibold text-emerald-300"></span>
+                  <div class="flex items-center gap-2">
+                    <button id="deck-prev" type="button" class="px-3 py-2 rounded-xl bg-white/[0.06] text-white text-xs font-bold cursor-pointer">←</button>
+                    <button id="deck-shuffle" type="button" class="px-3 py-2 rounded-xl bg-white/[0.06] text-[#e5b869] text-xs font-bold cursor-pointer">Shuffle</button>
+                    <button id="deck-next" type="button" class="px-3 py-2 rounded-xl bg-[#e5b869] text-[#07070c] text-xs font-bold cursor-pointer">→</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- STAGE 5: WHEEL + NIGHT-SKY LANTERN FINALE -->
+        <section id="stage-5" class="hidden w-full py-10 sm:py-14 safe-bottom">
+          <div class="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
+            <div>
+              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#e5b869] mb-2">Stage 5 of 5 · Treat Wheel & Night-Sky Finale</p>
+              <h2 class="font-serif-display text-3xl sm:text-5xl font-bold text-[#f6f1e7]">Spin & Release Your Wishes</h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+              <div class="lg:col-span-6 rounded-3xl bg-[#111119] border border-white/10 p-6 sm:p-8 flex flex-col items-center text-center shadow-2xl">
+                <div class="relative w-64 h-64 sm:w-80 sm:h-80 max-w-full my-2">
+                  <div aria-hidden="true" class="absolute -top-3 left-1/2 -translate-x-1/2 z-20 w-0 h-0 border-l-[12px] border-r-[12px] border-t-[20px] border-l-transparent border-r-transparent border-t-[#e5b869]"></div>
+                  <svg id="wheel-svg" viewBox="0 0 200 200" class="w-full h-full rounded-full shadow-[0_0_40px_rgba(229,184,105,0.12)]"></svg>
+                </div>
+                <button id="spin-btn" type="button" class="mt-6 w-full max-w-xs py-4 px-6 rounded-2xl bg-gradient-to-r from-[#f3d69b] to-[#e5b869] text-[#07070c] font-bold text-sm sm:text-base cursor-pointer hover:brightness-105 transition-all">Spin the Wheel</button>
+                <div id="prize-box" class="hidden mt-6 w-full rounded-2xl bg-[#07070c] border border-[#e5b869]/30 p-5 text-left">
+                  <p id="prize-badge" class="text-[#e5b869] text-xs font-bold uppercase tracking-wider mb-1">🎁 You Landed On</p>
+                  <h3 id="prize-title" class="font-serif-display text-xl sm:text-2xl font-bold text-white"></h3>
+                  <p id="prize-desc" class="text-xs sm:text-sm text-zinc-400 mt-1"></p>
+                  <div id="loyalty-box" class="hidden mt-4 pt-4 border-t border-white/10">
+                    <p class="text-xs sm:text-sm font-semibold text-rose-300 mb-3">Wait—quick question: Syeda Fatima Zahra (apiee) or this prize?</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      <button id="pick-apiee" type="button" class="py-2.5 px-4 rounded-xl bg-rose-500/20 border border-rose-400/40 text-rose-200 text-xs font-bold cursor-pointer">❤️ Apiee (Unlocks Respin)</button>
+                      <button id="pick-prize" type="button" class="py-2.5 px-4 rounded-xl bg-white/[0.06] border border-white/15 text-zinc-200 text-xs font-bold cursor-pointer">Keep the Prize</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-6 space-y-6">
+                <div class="relative rounded-3xl bg-gradient-to-b from-[#0d1021] via-[#111119] to-[#1a111a] border border-[#e5b869]/25 p-6 sm:p-8 overflow-hidden shadow-2xl min-h-[280px] flex flex-col justify-between">
+                  <div id="lantern-sky" class="pointer-events-none absolute inset-0 overflow-hidden"></div>
+                  <div class="relative z-10">
+                    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-[#e5b869] mb-2">The Keepsake Note</p>
+                    <h3 class="font-serif-display text-2xl sm:text-3xl font-bold text-white mb-3">Here’s to 24, Syed Hussain Ali.</h3>
+                    <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed max-w-lg">Whether it’s 236 km from Sheikhupura to Islamabad or across the hills toward Muzaffarabad—thank you for taking care of Syeda Fatima Zahra (apiee) and being a real brother to me.</p>
+                  </div>
+                  <div class="relative z-10 mt-6"><button id="lantern-btn" type="button" class="px-5 py-3 rounded-xl bg-[#e5b869] text-[#07070c] font-bold text-xs sm:text-sm cursor-pointer">✦ Release Sky Lantern</button></div>
+                </div>
+
+                <div class="rounded-3xl bg-[#111119] border border-white/10 p-6 shadow-2xl">
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-emerald-300">🔔 Automatic Transcript</span>
+                    <span id="report-status" class="font-mono-num text-[11px] text-zinc-400">Ready to share</span>
+                  </div>
+                  <div class="flex flex-wrap gap-3">
+                    <button id="wa-btn" type="button" class="px-5 py-3 rounded-xl bg-emerald-400 text-[#052e16] font-bold text-xs sm:text-sm cursor-pointer">Send on WhatsApp</button>
+                    <button id="copy-btn" type="button" class="px-4 py-3 rounded-xl bg-white/[0.06] border border-white/10 text-zinc-200 font-semibold text-xs sm:text-sm cursor-pointer">Copy Report</button>
+                  </div>
+                </div>
+
+                <div class="rounded-3xl bg-[#111119] border border-rose-400/25 p-6 shadow-2xl">
+                  <p class="text-[11px] font-semibold uppercase tracking-widest text-rose-300 mb-1">Part 2 opens on February 14</p>
+                  <h4 class="font-serif-display text-xl sm:text-2xl font-bold text-white mb-4">Syeda Fatima Zahra (apiee)'s 23rd</h4>
+                  <div class="grid grid-cols-4 gap-2 sm:gap-3">
+                    <div class="rounded-2xl bg-[#07070c] border border-white/10 py-3 px-2 text-center"><p id="f14-d" class="font-mono-num text-xl sm:text-2xl font-bold text-rose-300">00</p><p class="text-[10px] uppercase tracking-wider text-zinc-500 mt-1">Days</p></div>
+                    <div class="rounded-2xl bg-[#07070c] border border-white/10 py-3 px-2 text-center"><p id="f14-h" class="font-mono-num text-xl sm:text-2xl font-bold text-rose-300">00</p><p class="text-[10px] uppercase tracking-wider text-zinc-500 mt-1">Hrs</p></div>
+                    <div class="rounded-2xl bg-[#07070c] border border-white/10 py-3 px-2 text-center"><p id="f14-m" class="font-mono-num text-xl sm:text-2xl font-bold text-rose-300">00</p><p class="text-[10px] uppercase tracking-wider text-zinc-500 mt-1">Min</p></div>
+                    <div class="rounded-2xl bg-[#07070c] border border-white/10 py-3 px-2 text-center"><p id="f14-s" class="font-mono-num text-xl sm:text-2xl font-bold text-rose-300">00</p><p class="text-[10px] uppercase tracking-wider text-zinc-500 mt-1">Sec</p></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      (function () {
+        // Anti-tamper
+        ['log', 'info', 'warn', 'error', 'debug', 'table', 'dir'].forEach((m) => { try { console[m] = function () {}; } catch (e) {} });
+        document.addEventListener('contextmenu', (e) => e.preventDefault());
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'F12' || ((e.ctrlKey || e.metaKey) && e.shiftKey && ['I', 'J', 'C'].includes(e.key.toUpperCase())) || ((e.ctrlKey || e.metaKey) && e.key.toUpperCase() === 'U')) e.preventDefault();
+        });
+
+        const CONFIG = {
+          recipientName: 'Syed Hussain Ali',
+          capsuleUnlockISO: '2027-01-02T00:00:00+05:00',
+          allowEarlyPreview: true, // Set to false before sending final link
+          feb14ISO: '2027-02-14T00:00:00+05:00',
+          whatsappNumber: '923361901333',
+          ntfyRecipients: [
+            { label: 'Syed Muhammad Ertaza', topic: '' }, // <-- Put your private ntfy topic here
+            { label: 'Syeda Fatima Zahra (apiee)', topic: '' } // <-- Put Apiee's private ntfy topic here
+          ],
+          autoReportWebhookUrl: ''
+        };
+
+        let audioCtx = null, muted = false;
+        function ensureAudio() {
+          if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+        }
+        function tone(freq, dur, type = 'sine', vol = 0.12, delay = 0) {
+          if (muted) return;
+          try {
+            ensureAudio();
+            const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+            o.type = type; o.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+            g.gain.setValueAtTime(vol, audioCtx.currentTime + delay);
+            g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + dur);
+            o.connect(g); g.connect(audioCtx.destination);
+            o.start(audioCtx.currentTime + delay); o.stop(audioCtx.currentTime + delay + dur);
+          } catch (e) {}
+        }
+        const sfx = {
+          pop: () => tone(520, 0.08, 'sine', 0.1),
+          correct: () => { tone(523, 0.12, 'triangle', 0.14, 0); tone(659, 0.18, 'triangle', 0.14, 0.09); },
+          wrong: () => { tone(220, 0.18, 'sawtooth', 0.09, 0); tone(165, 0.24, 'sawtooth', 0.09, 0.12); },
+          fanfare: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.22, 'triangle', 0.14, i * 0.09))
+        };
+        window.addEventListener('pointerdown', ensureAudio, { once: true, passive: true });
+        document.getElementById('mute-btn').onclick = (e) => { muted = !muted; e.currentTarget.textContent = muted ? '🔇' : '🔊'; };
+
+        // Gate
+        const VAULT_DIGEST = 'a0ad35a3';
+        function hashPass(s) {
+          let h = 0x811c9dc5;
+          for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+          h ^= h >>> 16; h = Math.imul(h, 0x45d9f3b); h ^= h >>> 16;
+          return (h >>> 0).toString(16).padStart(8, '0');
+        }
+        const whispers = [
+          'Left for Syed Hussain Ali — from 236 km away in Sheikhupura.',
+          'No spoilers yet. Just a few promises and 24 short notes.',
+          'Patience looks good on you, bhai.',
+          'Sealed until the clock strikes midnight in Islamabad.'
+        ];
+        let wIdx = 0;
+        document.getElementById('seal-btn').onclick = () => { sfx.pop(); wIdx = (wIdx + 1) % whispers.length; document.getElementById('whisper-text').textContent = whispers[wIdx]; };
+
+        const pinA = document.getElementById('pin-a'), pinB = document.getElementById('pin-b');
+        pinA.oninput = () => { pinA.value = pinA.value.replace(/\D/g, '').slice(0, 2); document.getElementById('pin-error').classList.add('hidden'); if (pinA.value.length === 2) pinB.focus(); };
+        pinB.oninput = () => { pinB.value = pinB.value.replace(/\D/g, '').slice(0, 4); document.getElementById('pin-error').classList.add('hidden'); };
+        pinB.onkeydown = (e) => { if (e.key === 'Backspace' && !pinB.value) pinA.focus(); };
+
+        const unlockMs = new Date(CONFIG.capsuleUnlockISO).getTime(), feb14Ms = new Date(CONFIG.feb14ISO).getTime();
+        let authed = false, curStage = 1, maxStage = 1, examDone = false;
+
+        function renderNav() {
+          const labels = ['1. Cake', '2. Pact', '3. Exam', '4. Notes', '5. Finale'];
+          const nav = document.getElementById('stage-nav');
+          nav.innerHTML = '';
+          labels.forEach((lbl, idx) => {
+            const st = idx + 1;
+            const unlocked = st <= maxStage && !(st === 3 && examDone);
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.disabled = !unlocked;
+            btn.textContent = (unlocked ? '' : '🔒 ') + lbl;
+            btn.className = `px-2.5 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition whitespace-nowrap ${
+              curStage === st ? 'bg-[#e5b869] text-[#07070c] cursor-pointer' : unlocked ? 'text-zinc-300 hover:text-white cursor-pointer' : 'text-zinc-600 cursor-not-allowed'
+            }`;
+            btn.onclick = () => { if (unlocked) showStage(st); };
+            nav.appendChild(btn);
+          });
+        }
+
+        function showStage(st) {
+          if (st > maxStage) maxStage = st;
+          curStage = st;
+          [1, 2, 3, 4, 5].forEach((n) => {
+            const el = document.getElementById('stage-' + n);
+            if (n === st) { el.classList.remove('hidden'); if (n <= 3) el.classList.add('flex'); }
+            else { el.classList.add('hidden'); el.classList.remove('flex'); }
+          });
+          renderNav();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (st === 2) setupCanvas();
+          if (st === 3 && !examDone) startExam();
+        }
+
+        function openMainApp() {
+          document.getElementById('gate-view').classList.add('hidden');
+          const app = document.getElementById('main-app');
+          app.classList.remove('hidden'); app.classList.add('flex');
+          document.title = '24 · Syed Hussain Ali';
+          renderNav();
+        }
+
+        document.getElementById('passcode-form').onsubmit = (e) => {
+          e.preventDefault();
+          if (hashPass(pinA.value + '-' + pinB.value) === VAULT_DIGEST) {
+            sfx.correct(); authed = true;
+            document.getElementById('seal-icon').textContent = '📅';
+            document.getElementById('passcode-form').classList.add('hidden');
+            document.getElementById('sanctuary-card').classList.remove('hidden');
+            if (!CONFIG.allowEarlyPreview) document.getElementById('owner-preview-btn').classList.add('hidden');
+            if (Date.now() >= unlockMs) { sfx.fanfare(); setTimeout(openMainApp, 550); }
+          } else {
+            sfx.wrong();
+            const f = document.getElementById('passcode-form');
+            f.classList.remove('shake-anim'); void f.offsetWidth; f.classList.add('shake-anim');
+            document.getElementById('pin-error').classList.remove('hidden');
+          }
+        };
+        document.getElementById('owner-preview-btn').onclick = () => { sfx.fanfare(); openMainApp(); };
+
+        setInterval(() => {
+          const now = Date.now(), d1 = Math.max(0, unlockMs - now);
+          document.getElementById('cd-d').textContent = String(Math.floor(d1 / 86400000)).padStart(2, '0');
+          document.getElementById('cd-h').textContent = String(Math.floor((d1 / 3600000) % 24)).padStart(2, '0');
+          document.getElementById('cd-m').textContent = String(Math.floor((d1 / 60000) % 60)).padStart(2, '0');
+          document.getElementById('cd-s').textContent = String(Math.floor((d1 / 1000) % 60)).padStart(2, '0');
+          if (authed && now >= unlockMs && !document.getElementById('gate-view').classList.contains('hidden')) openMainApp();
+
+          const d2 = Math.max(0, feb14Ms - now);
+          document.getElementById('f14-d').textContent = String(Math.floor(d2 / 86400000)).padStart(2, '0');
+          document.getElementById('f14-h').textContent = String(Math.floor((d2 / 3600000) % 24)).padStart(2, '0');
+          document.getElementById('f14-m').textContent = String(Math.floor((d2 / 60000) % 60)).padStart(2, '0');
+          document.getElementById('f14-s').textContent = String(Math.floor((d2 / 1000) % 60)).padStart(2, '0');
+        }, 1000);
+
+        // STAGE 1: CAKE BLOW + REAL SLICE
+        const lit = [true, true, true, true];
+        let allOut = false, isSliced = false, slicing = false, startX = null;
+        function renderCandles() {
+          const row = document.getElementById('candles-row'); row.innerHTML = '';
+          lit.forEach((isLit, i) => {
+            const b = document.createElement('button'); b.type = 'button'; b.className = 'flex flex-col items-center cursor-pointer';
+            b.innerHTML = `<div class="h-7 flex items-center justify-center">${isLit ? '<span class="candle-flame text-lg">🔥</span>' : '<span class="text-xs text-zinc-500">💨</span>'}</div><div class="w-3 h-10 rounded-t-md bg-gradient-to-b from-amber-200 to-rose-400 border border-white/20"></div>`;
+            b.onclick = () => { if (!lit[i]) return; lit[i] = false; sfx.pop(); checkCandles(); renderCandles(); };
+            row.appendChild(b);
+          });
+        }
+        function checkCandles() {
+          const rem = lit.filter(Boolean).length;
+          if (rem === 0 && !allOut) {
+            allOut = true;
+            document.getElementById('cake-status').textContent = 'Step 2: Drag Knife Across Cake to Cut It';
+            document.getElementById('cake-sub').textContent = 'Swipe horizontally across the cake with your finger or mouse';
+            document.getElementById('blow-all-btn').classList.add('hidden');
+            document.getElementById('cut-cake-btn').classList.remove('hidden');
+            document.getElementById('slice-bar-wrap').classList.remove('hidden');
+            const st = document.getElementById('cake-stage');
+            st.style.touchAction = 'none';
+            st.classList.add('cursor-ew-resize', 'bg-white/[0.02]', 'border', 'border-dashed', 'border-[#e5b869]/35');
+          } else if (rem > 0) {
+            document.getElementById('cake-sub').textContent = `${rem} of 4 candles still lit`;
+          }
+        }
+        function finishSlice() {
+          if (isSliced) return;
+          isSliced = true; slicing = false;
+          document.getElementById('slice-bar').style.width = '100%';
+          document.getElementById('slice-bar-wrap').classList.add('hidden');
+          document.getElementById('cake-left').style.transform = 'translateX(-14px) rotate(-3deg)';
+          document.getElementById('cake-right').style.transform = 'translateX(14px) rotate(3deg)';
+          document.getElementById('cake-sponge').classList.remove('hidden');
+          document.getElementById('cake-sponge').classList.add('flex');
+          document.getElementById('cake-status').textContent = 'Cake Cut · First Slice Served';
+          document.getElementById('cake-sub').textContent = 'Chocolate & berry layers unlocked. Proceed to the Pact.';
+          document.getElementById('cut-cake-btn').classList.add('hidden');
+          document.getElementById('to-stage-2').classList.remove('hidden');
+          sfx.fanfare();
+          try { confetti({ particleCount: 95, spread: 80, origin: { y: 0.55 } }); } catch (e) {}
+        }
+        const cakeStage = document.getElementById('cake-stage');
+        cakeStage.onpointerdown = (e) => { if (!allOut || isSliced) return; slicing = true; startX = e.clientX; cakeStage.setPointerCapture(e.pointerId); };
+        cakeStage.onpointermove = (e) => {
+          if (!slicing || startX === null || isSliced) return;
+          const pct = Math.min(100, Math.round((Math.abs(e.clientX - startX) / 110) * 100));
+          document.getElementById('slice-bar').style.width = pct + '%';
+          document.getElementById('slice-pct-txt').textContent = `🔪 Swipe across cake (${pct}%)`;
+          if (pct >= 100) finishSlice();
+        };
+        cakeStage.onpointerup = () => { slicing = false; };
+        document.getElementById('blow-all-btn').onclick = () => { lit.fill(false); checkCandles(); renderCandles(); };
+        document.getElementById('cut-cake-btn').onclick = finishSlice;
+        document.getElementById('to-stage-2').onclick = () => showStage(2);
+        renderCandles();
+
+        // STAGE 2: PACT
+        const clauses = [
+          { t: '1. The Golden Rule', b: 'Syed Hussain Ali (bro/bhai) agrees to keep Syeda Fatima Zahra (apiee/bhenaa/motieee) smiling, well-fed, and undefeated in every debate—even when you are technically right.' },
+          { t: '2. The 236 km Supply Line', b: 'Across the 236 km between Sheikhupura and Islamabad (and 299 km to Muzaffarabad, Azad Kashmir), Syed Muhammad Ertaza holds permanent snack-tax and dessert-run clearance.' },
+          { t: '3. The Last Slice Protocol', b: 'No claiming the last slice of pizza, final piece of cake, or last loaded fry without 24-hour written notice to apiee and unanimous family clearance.' },
+          { t: '4. Zero-Chai Sanctuary', b: 'You solemnly acknowledge that apiee hates chai—never offer it, never order it for her, and always upgrade to iced coffee, shakes, or real desserts instead.' },
+          { t: '5. Reply & Voice-Note SLA', b: 'You agree to laugh at Ertaza’s jokes on cue, never leave motieee’s 6-minute voice notes on read, and show up ready for spontaneous plans.' },
+          { t: '6. Lifetime VIP Status', b: 'Signing below locks in full brother status, two-way roasting rights, and a permanent seat at every celebration.' }
+        ];
+        document.getElementById('clauses-list').innerHTML = clauses.map((c) => `<div class="p-4 rounded-2xl bg-white/75 border border-zinc-200/80"><h4 class="font-bold text-sm text-zinc-900 mb-1">${c.t}</h4><p class="text-xs sm:text-sm text-zinc-700 leading-relaxed">${c.b}</p></div>`).join('');
+
+        let sigMode = 'draw', hasDrawn = false, selfieUrl = null, isPactSigned = false;
+        const canvas = document.getElementById('sig-canvas');
+        function setupCanvas() {
+          const r = canvas.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+          if (!r.width) return;
+          canvas.width = r.width * dpr; canvas.height = r.height * dpr;
+          const ctx = canvas.getContext('2d');
+          ctx.scale(dpr, dpr); ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.strokeStyle = '#18181b'; ctx.lineWidth = 2.6;
+        }
+        let drawing = false;
+        canvas.onpointerdown = (e) => { drawing = true; const r = canvas.getBoundingClientRect(), ctx = canvas.getContext('2d'); ctx.beginPath(); ctx.moveTo(e.clientX - r.left, e.clientY - r.top); canvas.setPointerCapture(e.pointerId); };
+        canvas.onpointermove = (e) => { if (!drawing) return; const r = canvas.getBoundingClientRect(), ctx = canvas.getContext('2d'); ctx.lineTo(e.clientX - r.left, e.clientY - r.top); ctx.stroke(); hasDrawn = true; document.getElementById('sig-hint').classList.add('hidden'); document.getElementById('clear-sig').classList.remove('hidden'); updateStampBtn(); };
+        canvas.onpointerup = () => drawing = false;
+        document.getElementById('clear-sig').onclick = () => { canvas.getContext('2d').clearRect(0, 0, canvas.width, canvas.height); hasDrawn = false; document.getElementById('sig-hint').classList.remove('hidden'); document.getElementById('clear-sig').classList.add('hidden'); updateStampBtn(); };
+        document.getElementById('mode-draw').onclick = () => { sigMode = 'draw'; document.getElementById('draw-wrap').classList.remove('hidden'); document.getElementById('type-input').classList.add('hidden'); document.getElementById('mode-draw').className = 'px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#e5b869] text-[#07070c] cursor-pointer'; document.getElementById('mode-type').className = 'px-3.5 py-2 rounded-lg text-xs font-semibold text-zinc-400 cursor-pointer'; updateStampBtn(); };
+        document.getElementById('mode-type').onclick = () => { sigMode = 'type'; document.getElementById('draw-wrap').classList.add('hidden'); document.getElementById('type-input').classList.remove('hidden'); document.getElementById('mode-type').className = 'px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#e5b869] text-[#07070c] cursor-pointer'; document.getElementById('mode-draw').className = 'px-3.5 py-2 rounded-lg text-xs font-semibold text-zinc-400 cursor-pointer'; updateStampBtn(); };
+        document.getElementById('type-input').oninput = updateStampBtn;
+        document.getElementById('agree-chk').onchange = updateStampBtn;
+        function updateStampBtn() { document.getElementById('stamp-btn').disabled = !(document.getElementById('agree-chk').checked && (sigMode === 'draw' ? hasDrawn : document.getElementById('type-input').value.trim().length >= 2)); }
+        document.getElementById('selfie-input').onchange = (e) => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => { selfieUrl = r.result; document.getElementById('selfie-label').textContent = '📷 Selfie Added ✓'; }; r.readAsDataURL(f); };
+        document.getElementById('pact-form').onsubmit = async (e) => {
+          e.preventDefault();
+          const out = document.createElement('canvas'); out.width = 1000; out.height = 660;
+          const ctx = out.getContext('2d');
+          ctx.fillStyle = '#fbf6ec'; ctx.fillRect(0, 0, 1000, 660); ctx.strokeStyle = '#d97706'; ctx.lineWidth = 4; ctx.strokeRect(24, 24, 952, 612);
+          ctx.fillStyle = '#b45309'; ctx.font = '700 16px sans-serif'; ctx.fillText('OFFICIAL FAMILY PACT · JANUARY 2, 2027', 64, 86);
+          ctx.fillStyle = '#18181b'; ctx.font = 'bold 42px Georgia, serif'; ctx.fillText('The Official Family Pact', 64, 138);
+          ctx.fillStyle = '#52525b'; ctx.font = '500 20px sans-serif'; ctx.fillText('Signed by Syed Hussain Ali (bhai) · Witnessed by Syed Muhammad Ertaza', 64, 180);
+          ctx.fillStyle = '#27272a'; ctx.font = '500 17px sans-serif';
+          ['• Keep Syeda Fatima Zahra (apiee / bhenaa / motieee) smiling & undefeated.', '• Respect the 236 km Sheikhupura–Islamabad snack & dessert supply line.', '• Zero-chai sanctuary honored (iced coffee & desserts only for apiee).', '• Never claim the last slice without 24-hour family clearance.'].forEach((l, i) => ctx.fillText(l, 64, 240 + i * 38));
+          if (selfieUrl) {
+            await new Promise((res) => {
+              const img = new Image(); img.onload = () => { ctx.save(); ctx.beginPath(); ctx.arc(835, 220, 82, 0, Math.PI * 2); ctx.clip(); const m = Math.min(img.width, img.height); ctx.drawImage(img, (img.width - m) / 2, (img.height - m) / 2, m, m, 753, 138, 164, 164); ctx.restore(); ctx.strokeStyle = '#d97706'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(835, 220, 82, 0, Math.PI * 2); ctx.stroke(); res(); }; img.onerror = res; img.src = selfieUrl;
+            });
+          }
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(64, 430, 520, 140); ctx.strokeStyle = '#d4d4d8'; ctx.strokeRect(64, 430, 520, 140);
+          if (sigMode === 'draw') ctx.drawImage(canvas, 74, 438, 500, 124);
+          else { ctx.fillStyle = '#18181b'; ctx.font = 'italic 44px Georgia, serif'; ctx.fillText(document.getElementById('type-input').value.trim(), 88, 515); }
+          ctx.save(); ctx.translate(820, 495); ctx.rotate(-0.18); ctx.strokeStyle = '#059669'; ctx.lineWidth = 5; ctx.strokeRect(-110, -40, 220, 80); ctx.fillStyle = '#059669'; ctx.font = '800 22px sans-serif'; ctx.textAlign = 'center'; ctx.fillText('STAMPED · LVL 24', 0, -4); ctx.font = '700 13px sans-serif'; ctx.fillText('ISLAMABAD / SKP', 0, 20); ctx.restore();
+          const url = out.toDataURL('image/png'); isPactSigned = true;
+          document.getElementById('pact-png').src = url; document.getElementById('download-pact').href = url;
+          document.getElementById('pact-unsigned').classList.add('hidden'); document.getElementById('pact-signed').classList.remove('hidden');
+          sfx.fanfare(); try { confetti({ particleCount: 75, spread: 70 }); } catch (e) {}
+        };
+        document.getElementById('resign-btn').onclick = () => { isPactSigned = false; document.getElementById('pact-signed').classList.add('hidden'); document.getElementById('pact-unsigned').classList.remove('hidden'); setupCanvas(); };
+        document.getElementById('to-stage-3').onclick = () => showStage(3);
+
+        // STAGE 3: 10-QUESTION PROCTORED EXAM
+        const examQs = [
+          { cat: 'Chapter 24 Math', t: 40, q: 'You just turned 24 today (Jan 2, 2027). Exactly how many days until Syeda Fatima Zahra (apiee) turns 23 on February 14, 2027?', o: ['41 days', '42 days', '43 days', '44 days'], c: 2, w: '29 remaining days in Jan + 14 in Feb = 43 days, bhai. Don’t miss the date.', h: '43 days exact. Calendar locked.' },
+          { cat: 'Zero-Chai Law', t: 35, q: 'You’re ordering late-night drinks in Islamabad for you and apiee. Which drink is strictly BANNED from her side of the tray?', o: ['Iced Caramel Latte', 'Belgian Hot Chocolate', 'Chai (any style)', 'Mint Margarita'], c: 2, w: 'She hates chai—how did you just order that, bro?', h: 'Zero-chai rule honored.' },
+          { cat: 'Route Audit', t: 45, q: 'From your current base in Islamabad to Syeda Fatima Zahra’s home in Muzaffarabad, Azad Kashmir, what is the straight-line distance?', o: ['54 km', '86 km', '128 km', '165 km'], c: 1, w: 'It’s 86 km—closer than you think when she wants a surprise visit.', h: '86 km nailed.' },
+          { cat: 'Conflict Resolution', t: 35, q: 'You have 100% solid proof you’re right in a playful argument, and apiee has "just a feeling." Who wins?', o: ['Whoever has the screenshots', 'Syeda Fatima Zahra (apiee), every single time', 'A 50/50 compromise', 'Ask a third person to judge'], c: 1, w: 'Bold move, bhai. Apiee just saw your answer.', h: 'Peak survival instincts.' },
+          { cat: 'Voice-Note Survival', t: 35, q: 'Motieee drops a 6-minute voice note while you’re in the middle of something. What is the ONLY safe move?', o: ['Reply "hmm ok" without playing it', 'Listen to all 6 minutes and reply to every point', 'Leave it on read till next morning', 'Send a single laughing emoji'], c: 1, w: 'Sending "ok" to a 6-minute voice note is a Class-A violation.', h: 'Husband-to-be discipline verified.' },
+          { cat: 'Pact Recall', t: 40, q: 'Under Clause 3 of the Pact you just signed, what notice is required before you touch the last slice of pizza?', o: ['12 hours verbal warning', '24-hour written notice to apiee', '48-hour notarized email', 'No notice if you paid the bill'], c: 1, w: 'You literally signed it two minutes ago, bhai.', h: 'Actually read the fine print.' },
+          { cat: 'Alias Check', t: 35, q: 'Which trio of nicknames belongs exclusively to your fiancée in this archive?', o: ['bro, bhai, chief', 'apiee, bhenaa, motieee', 'boss, captain, host', 'doc, pro, champ'], c: 1, w: 'apiee, bhenaa, motieee—how did you fumble that?', h: 'Verified.' },
+          { cat: 'Sheikhupura Link', t: 40, q: 'When Syed Muhammad Ertaza rolls into Islamabad from Sheikhupura for a meetup, how far did he travel (and who’s hosting dinner)?', o: ['120 km — split 50/50', '236 km — Syed Hussain Ali (bhai) hosts, zero debate', '350 km — Ertaza pays', '86 km — whoever arrives last pays'], c: 1, w: '236 km from Sheikhupura, and bhai always hosts.', h: '236 km + elite host status confirmed.' },
+          { cat: 'Dessert Priority', t: 35, q: 'It’s 11:30 PM in Islamabad and apiee says "I’m not hungry, don’t order anything for me." What do you do?', o: ['Order nothing for her and eat in front of her', 'Order extra chocolate dessert & loaded fries anyway because you know better', 'Ask three times until she says maybe', 'Order plain water'], c: 1, w: 'Rookie mistake, bro—she ALWAYS wants half of yours.', h: 'Veteran move. Always order extra.' },
+          { cat: 'Birthday Milestone', t: 40, q: 'What is the one non-negotiable rule for your 24th year heading into wedding season?', o: ['Keep a low profile and dodge plans', 'Stay steady, keep apiee smiling, and never let the group chat go dry', 'Never pick up the dinner tab', 'Switch to chai'], c: 1, w: 'Wrong answer—and yes, this transcript is going straight to apiee & Ertaza.', h: '10/10 energy for Chapter 24.' }
+        ];
+        let qIdx = 0, qTimer = null, qTimeLeft = 40, qLocked = false, examScore = 0, violations = 0, examWrong = [];
+
+        document.addEventListener('visibilitychange', () => {
+          if (curStage === 3 && !examDone && document.hidden) {
+            violations++;
+            document.getElementById('violation-badge').innerHTML = `<span>🛡️ Focus Alerts: ${violations}</span>`;
+            document.getElementById('violation-badge').className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border bg-rose-500/15 border-rose-400/40 text-rose-300 text-xs font-mono-num';
+            document.getElementById('violation-banner').classList.remove('hidden');
+            sfx.wrong();
+          }
+        });
+
+        function startExam() { qIdx = 0; renderQuestion(); }
+        function renderQuestion() {
+          clearInterval(qTimer);
+          const item = examQs[qIdx];
+          qLocked = false; qTimeLeft = item.t;
+          document.getElementById('exam-progress').textContent = `${qIdx + 1}/10`;
+          document.getElementById('q-cat').textContent = item.cat;
+          document.getElementById('q-text').textContent = item.q;
+          document.getElementById('q-timer').textContent = `⏱ ${qTimeLeft}s`;
+          document.getElementById('q-timer-bar').style.width = '100%';
+          document.getElementById('q-feedback-row').classList.add('hidden');
+          document.getElementById('q-feedback-row').classList.remove('flex');
+          document.getElementById('q-next-btn').textContent = qIdx + 1 < 10 ? 'Next Question →' : 'View Final Grade →';
+
+          const opts = document.getElementById('q-options'); opts.innerHTML = '';
+          item.o.forEach((opt, oi) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'text-left px-4 py-4 rounded-2xl border bg-[#07070c] border-white/10 text-zinc-200 hover:border-[#e5b869]/60 text-xs sm:text-sm font-medium transition-all cursor-pointer';
+            b.textContent = opt;
+            b.onclick = () => lockAnswer(oi);
+            opts.appendChild(b);
+          });
+
+          qTimer = setInterval(() => {
+            qTimeLeft--;
+            document.getElementById('q-timer').textContent = `⏱ ${qTimeLeft}s`;
+            document.getElementById('q-timer-bar').style.width = Math.round((qTimeLeft / item.t) * 100) + '%';
+            if (qTimeLeft <= 0) { clearInterval(qTimer); lockAnswer(-1); }
+          }, 1000);
+        }
+
+        function lockAnswer(picked) {
+          if (qLocked) return;
+          qLocked = true; clearInterval(qTimer);
+          const item = examQs[qIdx], right = picked === item.c;
+          if (right) { examScore++; sfx.correct(); }
+          else {
+            sfx.wrong();
+            examWrong.push({ q: item.q, chosen: picked === -1 ? '[TIME EXPIRED]' : item.o[picked] });
+          }
+          const opts = document.getElementById('q-options');
+          Array.from(opts.children).forEach((b, idx) => {
+            b.disabled = true;
+            if (idx === picked && right) b.className = 'text-left px-4 py-4 rounded-2xl border bg-emerald-500/15 border-emerald-400 text-emerald-200 text-xs sm:text-sm font-medium';
+            else if (idx === picked && !right) b.className = 'text-left px-4 py-4 rounded-2xl border bg-rose-500/15 border-rose-400 text-rose-200 text-xs sm:text-sm font-medium';
+            else if (idx === item.c) b.className = 'text-left px-4 py-4 rounded-2xl border bg-emerald-500/10 border-emerald-400/40 text-emerald-300 text-xs sm:text-sm font-medium';
+            else b.className = 'text-left px-4 py-4 rounded-2xl border bg-[#07070c]/50 border-white/5 text-zinc-500 opacity-55 text-xs sm:text-sm font-medium';
+          });
+          const fb = document.getElementById('q-feedback');
+          fb.textContent = picked === -1 ? `Time expired! Correct: "${item.o[item.c]}"` : right ? item.h : item.w;
+          fb.className = `text-xs sm:text-sm font-medium ${right ? 'text-emerald-300' : 'text-rose-300'}`;
+          document.getElementById('q-feedback-row').classList.remove('hidden');
+          document.getElementById('q-feedback-row').classList.add('flex');
+        }
+        document.getElementById('q-next-btn').onclick = () => {
+          if (qIdx + 1 < 10) { qIdx++; renderQuestion(); }
+          else {
+            examDone = true;
+            document.getElementById('exam-card').classList.add('hidden');
+            document.getElementById('exam-done').classList.remove('hidden');
+            document.getElementById('exam-score-title').textContent = `Final Score: ${examScore} / 10`;
+            document.getElementById('exam-score-desc').textContent = examScore >= 9 ? 'Distinction — Apiee & Ertaza are genuinely impressed.' : examScore >= 6 ? 'Barely Passed — Expect a few follow-up roasts.' : 'Caught in 4K — Your exact wrong answers & focus alerts are queued for reporting.';
+          }
+        };
+        document.getElementById('to-stage-4').onclick = () => showStage(4);
+
+        // STAGE 4: 24 NOTES (Zero Chai)
+        const reasons = [
+          { id: 1, tag: 'Vibe', title: 'Effortless Energy', message: 'You walk into a room and instantly make it calmer and funnier.', stat: '100% Chill' },
+          { id: 2, tag: 'Loyalty', title: 'Apiee’s Best Choice', message: 'Keeping Syeda Fatima Zahra smiling is a full-time job—you make it look easy.', stat: 'Approved' },
+          { id: 3, tag: 'Islamabad', title: 'Capital Host', message: 'Always ready with the best food spots whenever the crew rolls into Islamabad.', stat: '236 km Link' },
+          { id: 4, tag: 'Respect', title: 'Real One', message: 'Zero fake energy, zero drama—just solid, grounded character.', stat: 'Verified' },
+          { id: 5, tag: 'Humor', title: 'Quick Comebacks', message: 'Your timing on deadpan one-liners deserves its own highlight reel.', stat: '99/100 Wit' },
+          { id: 6, tag: 'Family', title: 'Instant Brother', message: 'Didn’t take long for "bro" and "bhai" to feel completely natural.', stat: 'Day 1' },
+          { id: 7, tag: 'Kashmir', title: 'Mountain Roots', message: 'Connected to Muzaffarabad, Azad Kashmir—built for the scenic route.', stat: '299 km' },
+          { id: 8, tag: 'Patience', title: 'Voice-Note Survivor', message: 'Handles motieee’s 6-minute voice notes without flinching.', stat: 'Legendary' },
+          { id: 9, tag: 'Style', title: 'Always Sharp', message: 'Shows up put-together even on five minutes’ notice.', stat: 'Clean Fit' },
+          { id: 10, tag: 'Generosity', title: 'Never Keeps Score', message: 'First to reach for the bill and last to make a fuss about it.', stat: 'Big Heart' },
+          { id: 11, tag: 'Focus', title: 'Locked In', message: 'When you set a goal, you quietly get it done without bragging.', stat: 'Driven' },
+          { id: 12, tag: 'Trust', title: 'Safe Space', message: 'The kind of person people actually trust with real conversations.', stat: '10/10' },
+          { id: 13, tag: 'Foodie', title: 'Elite Taste', message: 'Never misses on restaurant picks—zero mid recommendations.', stat: '5 Stars' },
+          { id: 14, tag: 'Calm', title: 'Zero Panic', message: 'Even when plans go sideways, you keep the whole group steady.', stat: 'Anchor' },
+          { id: 15, tag: 'Care', title: 'Notices Small Things', message: 'Remembers details most people completely overlook—like zero chai for apiee.', stat: 'Thoughtful' },
+          { id: 16, tag: 'Drive', title: 'Late-Night Ready', message: 'Always down for an iced coffee run or spontaneous Islamabad drive.', stat: 'Anytime' },
+          { id: 17, tag: 'Banter', title: 'Can Take a Joke', message: 'Takes a roast like a champ and fires back twice as sharp.', stat: 'Unbothered' },
+          { id: 18, tag: 'Support', title: 'Always Shows Up', message: 'If someone needs a hand, you’re already halfway there.', stat: 'Reliable' },
+          { id: 19, tag: 'Wisdom', title: '24 Years Sharp', message: 'Old enough to have real perspective, young enough to still have fun.', stat: 'Chapter 24' },
+          { id: 20, tag: 'Bond', title: 'Bhenaa’s Peace', message: 'Seeing Syeda Fatima Zahra genuinely happy around you says everything.', stat: 'Priceless' },
+          { id: 21, tag: 'Squad', title: 'Sheikhupura Approved', message: 'Stamped and cleared from 236 km away by Syed Muhammad Ertaza.', stat: 'VIP' },
+          { id: 22, tag: 'Hype', title: 'Wedding Season Ready', message: 'Going to be the main event and still hype everyone else up.', stat: 'Soon™' },
+          { id: 23, tag: 'Growth', title: 'Just Getting Started', message: '24 is only the warm-up for everything ahead of you.', stat: 'Up Only' },
+          { id: 24, tag: '24th', title: 'Happy 24th, Bhai!', message: 'Wishing you health, barakah, laughter, and the best year yet.', stat: 'Jan 2, 2027' }
+        ];
+        document.getElementById('reasons-grid').innerHTML = reasons.map((r) => `<article class="rounded-2xl bg-[#111119] border border-white/10 hover:border-[#e5b869]/40 p-5 flex flex-col justify-between"><div class="mb-3"><div class="flex items-center justify-between gap-2 mb-3"><span class="font-mono-num text-xs font-bold text-[#e5b869]">#${String(r.id).padStart(2, '0')}</span><span class="px-2.5 py-0.5 rounded-full bg-white/[0.06] text-[10px] font-semibold uppercase tracking-wider text-zinc-300">${r.tag}</span></div><h3 class="text-base font-bold text-white mb-2">${r.title}</h3><p class="text-xs sm:text-sm text-zinc-400 leading-relaxed">${r.message}</p></div><p class="mt-4 pt-3 border-t border-white/[0.06] font-mono-num text-[11px] font-semibold text-emerald-300">${r.stat}</p></article>`).join('');
+        let deckIdx = 0;
+        function renderDeck() { const r = reasons[deckIdx]; document.getElementById('deck-num').textContent = `${String(r.id).padStart(2, '0')} / 24`; document.getElementById('deck-tag').textContent = r.tag; document.getElementById('deck-title').textContent = r.title; document.getElementById('deck-msg').textContent = r.message; document.getElementById('deck-stat').textContent = r.stat; }
+        renderDeck();
+        document.getElementById('deck-prev').onclick = () => { sfx.pop(); deckIdx = (deckIdx + 23) % 24; renderDeck(); };
+        document.getElementById('deck-next').onclick = () => { sfx.pop(); deckIdx = (deckIdx + 1) % 24; renderDeck(); };
+        document.getElementById('deck-shuffle').onclick = () => { sfx.pop(); deckIdx = (deckIdx + 1 + Math.floor(Math.random() * 23)) % 24; renderDeck(); };
+        document.getElementById('view-grid-btn').onclick = () => { document.getElementById('reasons-grid').classList.remove('hidden'); document.getElementById('reasons-deck').classList.add('hidden'); document.getElementById('view-grid-btn').className = 'px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#e5b869] text-[#07070c] cursor-pointer'; document.getElementById('view-deck-btn').className = 'px-3.5 py-2 rounded-lg text-xs font-semibold text-zinc-400 cursor-pointer'; };
+        document.getElementById('view-deck-btn').onclick = () => { document.getElementById('reasons-grid').classList.add('hidden'); document.getElementById('reasons-deck').classList.remove('hidden'); document.getElementById('view-deck-btn').className = 'px-3.5 py-2 rounded-lg text-xs font-semibold bg-[#e5b869] text-[#07070c] cursor-pointer'; document.getElementById('view-grid-btn').className = 'px-3.5 py-2 rounded-lg text-xs font-semibold text-zinc-400 cursor-pointer'; };
+        document.getElementById('to-stage-5').onclick = () => showStage(5);
+
+        // STAGE 5: WHEEL + SKY LANTERN FINALE
+        const prizes = [
+          { label: 'Full Dinner in Islamabad', short: 'Full Dinner', color: '#e5b869', text: '#0b0b12', exp: true, desc: 'Bhai picks the spot in Islamabad—no budget excuses.' },
+          { label: 'Iced Coffee & Loaded Fries', short: 'Iced Coffee', color: '#181824', text: '#fde68a', exp: false, desc: 'Cold brew, iced caramel latte & crispy fries (strictly zero chai).' },
+          { label: "Creator's Tribute (For Ertaza!)", short: 'For Ertaza', color: '#f472b6', text: '#160812', exp: false, trib: true, desc: 'Not for you—this one’s a Sheikhupura-to-Islamabad treat for the creator (Syed Muhammad Ertaza) from you, bhai! Take a free respin.' },
+          { label: 'Chocolate Overload & Gelato', short: 'Chocolate', color: '#222033', text: '#f9a8d4', exp: false, desc: 'Warm molten chocolate, brownies & gelato—apiee picks the toppings.' },
+          { label: 'Sheikhupura VIP Feast', short: 'VIP Feast', color: '#10b981', text: '#052e16', exp: true, desc: 'Full dawat next time the 236 km crew links up.' },
+          { label: '24-Hr Roast Immunity', short: 'Immunity', color: '#2d2942', text: '#e2e8f0', exp: false, desc: 'One full day where nobody can roast you.' }
+        ];
+        const wSvg = document.getElementById('wheel-svg'), slice = 60;
+        wSvg.innerHTML = prizes.map((p, i) => {
+          const sd = i * slice - 90, ed = sd + slice, sr = sd * Math.PI / 180, er = ed * Math.PI / 180;
+          const x1 = 100 + 96 * Math.cos(sr), y1 = 100 + 96 * Math.sin(sr), x2 = 100 + 96 * Math.cos(er), y2 = 100 + 96 * Math.sin(er);
+          return `<path d="M 100 100 L ${x1} ${y1} A 96 96 0 0 1 ${x2} ${y2} Z" fill="${p.color}" stroke="#07070c" stroke-width="1.5" /><text x="100" y="100" fill="${p.text}" font-size="7.3" font-weight="700" text-anchor="middle" transform="rotate(${sd + 30 + 90}, 100, 100) translate(0, -58)">${p.short}</text>`;
+        }).join('') + '<circle cx="100" cy="100" r="14" fill="#07070c" stroke="#e5b869" stroke-width="3" />';
+
+        let rot = 0, spinning = false, lastIdx = null, curPrize = null, loyaltyChoice = null, reported = false;
+        function buildReport() {
+          const lines = [`Chapter 24 Report — ${CONFIG.recipientName} (bhai)`, `Pact: ${isPactSigned ? 'Signed & Stamped' : 'Not signed yet'}`, `Exam Score: ${examScore}/10`, `Tab-Switch / Focus Alerts: ${violations}`];
+          if (examWrong.length) { lines.push('Wrong Answers:'); examWrong.forEach((w, i) => lines.push(`  ${i + 1}. "${w.q}" -> Picked: "${w.chosen}"`)); }
+          if (curPrize) lines.push(`Wheel Spin: ${curPrize.label}`);
+          if (loyaltyChoice) lines.push(`Loyalty Check: ${loyaltyChoice === 'apiee' ? 'Picked apiee over prize!' : 'Picked prize over apiee!'}`);
+          return lines.join('\n');
+        }
+        async function sendSilentReport() {
+          if (reported) return; reported = true;
+          const body = buildReport();
+          const topics = CONFIG.ntfyRecipients.filter((r) => r.topic && r.topic.trim());
+          if (!topics.length && !CONFIG.autoReportWebhookUrl) return;
+          document.getElementById('report-status').textContent = 'Delivering...';
+          const jobs = topics.map((r) => fetch(`https://ntfy.sh/${encodeURIComponent(r.topic.trim())}`, { method: 'POST', headers: { Title: 'Chapter 24 Update' }, body }));
+          if (CONFIG.autoReportWebhookUrl) jobs.push(fetch(CONFIG.autoReportWebhookUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: body, content: body }) }));
+          await Promise.allSettled(jobs);
+          document.getElementById('report-status').textContent = 'Auto-delivered ✓';
+        }
+        document.getElementById('spin-btn').onclick = () => {
+          if (spinning) return; sfx.pop();
+          let ni = Math.floor(Math.random() * prizes.length);
+          if (ni === lastIdx) ni = (ni + 1 + Math.floor(Math.random() * (prizes.length - 1))) % prizes.length;
+          lastIdx = ni;
+          const target = ni * slice + 30, delta = (360 - target - (rot % 360) + 360) % 360;
+          rot += 1800 + delta; spinning = true;
+          wSvg.style.transition = 'transform 3.8s cubic-bezier(0.16, 1, 0.22, 1)'; wSvg.style.transform = `rotate(${rot}deg)`;
+          document.getElementById('spin-btn').disabled = true;
+          setTimeout(() => {
+            spinning = false; curPrize = prizes[ni]; sfx.fanfare();
+            try { confetti({ particleCount: 70, spread: 70 }); } catch (e) {}
+            document.getElementById('prize-box').classList.remove('hidden');
+            document.getElementById('prize-badge').textContent = curPrize.trib ? '✨ Plot Twist!' : '🎁 You Landed On';
+            document.getElementById('prize-title').textContent = curPrize.label;
+            document.getElementById('prize-desc').textContent = curPrize.desc;
+            if (curPrize.trib) {
+              document.getElementById('loyalty-box').classList.add('hidden');
+              document.getElementById('spin-btn').disabled = false;
+              document.getElementById('spin-btn').textContent = 'Free Respin Unlocked!';
+              sendSilentReport();
+            } else if (curPrize.exp) {
+              document.getElementById('loyalty-box').classList.remove('hidden');
+            } else {
+              document.getElementById('loyalty-box').classList.add('hidden');
+              sendSilentReport();
+            }
+          }, 3800);
+        };
+        document.getElementById('pick-apiee').onclick = () => { sfx.correct(); loyaltyChoice = 'apiee'; document.getElementById('loyalty-box').classList.add('hidden'); document.getElementById('spin-btn').disabled = false; document.getElementById('spin-btn').textContent = 'Free Respin Unlocked!'; sendSilentReport(); };
+        document.getElementById('pick-prize').onclick = () => { sfx.wrong(); loyaltyChoice = 'prize'; document.getElementById('loyalty-box').classList.add('hidden'); sendSilentReport(); };
+
+        const wishes = ['Health & Barakah ✨', 'Happy 24th, Bhai 🌙', '236 km Strong 🤍', 'Always Apiee’s Anchor 💫', 'See You Feb 14 🌸'];
+        document.getElementById('lantern-btn').onclick = () => {
+          sfx.pop();
+          const sky = document.getElementById('lantern-sky');
+          const d = document.createElement('div');
+          d.className = 'lantern-float absolute flex flex-col items-center';
+          d.style.left = (10 + Math.random() * 75) + '%';
+          d.innerHTML = `<div class="w-8 h-10 rounded-t-xl rounded-b-md bg-gradient-to-b from-amber-300 to-rose-400 shadow-[0_0_24px_rgba(251,191,36,0.75)] flex items-center justify-center text-xs">🔥</div><span class="mt-1 px-2 py-0.5 rounded-full bg-black/50 text-[10px] text-amber-200 whitespace-nowrap">${wishes[Math.floor(Math.random() * wishes.length)]}</span>`;
+          sky.appendChild(d);
+          setTimeout(() => d.remove(), 6600);
+        };
+        document.getElementById('wa-btn').onclick = () => window.open(`https://api.whatsapp.com/send?phone=${CONFIG.whatsappNumber}&text=${encodeURIComponent(buildReport())}`, '_blank', 'noopener,noreferrer');
+        document.getElementById('copy-btn').onclick = async (e) => { try { await navigator.clipboard.writeText(buildReport()); e.currentTarget.textContent = 'Copied!'; setTimeout(() => e.currentTarget.textContent = 'Copy Report', 2000); } catch (err) {} };
+      })();
+    </script>
+  </body>
+</html>
