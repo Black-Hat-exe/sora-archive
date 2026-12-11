@@ -442,6 +442,7 @@
           allowEarlyPreview: true, // Set to false before sending final link
           feb14ISO: '2027-02-14T00:00:00+05:00',
           whatsappNumber: '923361901333',
+          whatsappNumber: '923145967140',
           ntfyRecipients: [
             { label: 'Syed Muhammad Ertaza', topic: '' }, // <-- Put your private ntfy topic here
             { label: 'Syeda Fatima Zahra (apiee)', topic: '' } // <-- Put Apiee's private ntfy topic here
@@ -636,10 +637,10 @@
         // STAGE 2: PACT
         const clauses = [
           { t: '1. The Golden Rule', b: 'Syed Hussain Ali (bro/bhai) agrees to keep Syeda Fatima Zahra (apiee/bhenaa/motieee) smiling, well-fed, and undefeated in every debate—even when you are technically right.' },
-          { t: '2. The 236 km Supply Line', b: 'Across the 236 km between Sheikhupura and Islamabad (and 299 km to Muzaffarabad, Azad Kashmir), Syed Muhammad Ertaza holds permanent snack-tax and dessert-run clearance.' },
+          { t: '2. The 236 km Supply Line', b: 'Across the 236 km between Sheikhupura and Islamabad (and 299 km to Muzaffarabad, Azad Kashmir), Syed Muhammad Ertaza(creator) holds permanent snack-tax and dessert-run clearance.' },
           { t: '3. The Last Slice Protocol', b: 'No claiming the last slice of pizza, final piece of cake, or last loaded fry without 24-hour written notice to apiee and unanimous family clearance.' },
           { t: '4. Zero-Chai Sanctuary', b: 'You solemnly acknowledge that apiee hates chai—never offer it, never order it for her, and always upgrade to iced coffee, shakes, or real desserts instead.' },
-          { t: '5. Reply & Voice-Note SLA', b: 'You agree to laugh at Ertaza’s jokes on cue, never leave motieee’s 6-minute voice notes on read, and show up ready for spontaneous plans.' },
+          { t: '5. Reply & Voice-Note SLA', b: 'You agree to laugh at Ertaza’s jokes on cue, never leave apieee’s 6-minute voice notes on read, and show up ready for spontaneous plans.' },
           { t: '6. Lifetime VIP Status', b: 'Signing below locks in full brother status, two-way roasting rights, and a permanent seat at every celebration.' }
         ];
         document.getElementById('clauses-list').innerHTML = clauses.map((c) => `<div class="p-4 rounded-2xl bg-white/75 border border-zinc-200/80"><h4 class="font-bold text-sm text-zinc-900 mb-1">${c.t}</h4><p class="text-xs sm:text-sm text-zinc-700 leading-relaxed">${c.b}</p></div>`).join('');
@@ -701,7 +702,7 @@
           { cat: 'Pact Recall', t: 40, q: 'Under Clause 3 of the Pact you just signed, what notice is required before you touch the last slice of pizza?', o: ['12 hours verbal warning', '24-hour written notice to apiee', '48-hour notarized email', 'No notice if you paid the bill'], c: 1, w: 'You literally signed it two minutes ago, bhai.', h: 'Actually read the fine print.' },
           { cat: 'Alias Check', t: 35, q: 'Which trio of nicknames belongs exclusively to your fiancée in this archive?', o: ['bro, bhai, chief', 'apiee, bhenaa, motieee', 'boss, captain, host', 'doc, pro, champ'], c: 1, w: 'apiee, bhenaa, motieee—how did you fumble that?', h: 'Verified.' },
           { cat: 'Sheikhupura Link', t: 40, q: 'When Syed Muhammad Ertaza rolls into Islamabad from Sheikhupura for a meetup, how far did he travel (and who’s hosting dinner)?', o: ['120 km — split 50/50', '236 km — Syed Hussain Ali (bhai) hosts, zero debate', '350 km — Ertaza pays', '86 km — whoever arrives last pays'], c: 1, w: '236 km from Sheikhupura, and bhai always hosts.', h: '236 km + elite host status confirmed.' },
-          { cat: 'Dessert Priority', t: 35, q: 'It’s 11:30 PM in Islamabad and apiee says "I’m not hungry, don’t order anything for me." What do you do?', o: ['Order nothing for her and eat in front of her', 'Order extra chocolate dessert & loaded fries anyway because you know better', 'Ask three times until she says maybe', 'Order plain water'], c: 1, w: 'Rookie mistake, bro—she ALWAYS wants half of yours.', h: 'Veteran move. Always order extra.' },
+          { cat: 'Dessert Priority', t: 35, q: 'It’s 11:30 PM in Islamabad and apiee says "I’m not hungry, don’t order anything for me." What do you do?', o: ['Order nothing for her and eat in front of her', 'Order extra chocolate dessert & fries anyway because you know better', 'Ask three times until she says maybe', 'Order plain water'], c: 1, w: 'Rookie mistake, bro—she ALWAYS wants half of yours.', h: 'Veteran move. Always order extra.' },
           { cat: 'Birthday Milestone', t: 40, q: 'What is the one non-negotiable rule for your 24th year heading into wedding season?', o: ['Keep a low profile and dodge plans', 'Stay steady, keep apiee smiling, and never let the group chat go dry', 'Never pick up the dinner tab', 'Switch to chai'], c: 1, w: 'Wrong answer—and yes, this transcript is going straight to apiee & Ertaza.', h: '10/10 energy for Chapter 24.' }
         ];
         let qIdx = 0, qTimer = null, qTimeLeft = 40, qLocked = false, examScore = 0, violations = 0, examWrong = [];
